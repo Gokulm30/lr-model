@@ -5,7 +5,7 @@ import joblib
 # Load trained model
 model = joblib.load('energy_model.joblib')
 
-st.title("⚡ Energy Consumption Predictor")
+st.title("⚡Tamilnadu Energy Consumption Predictor")
 st.write("Estimate energy usage based on building and environmental features.")
 
 # Input fields
@@ -29,4 +29,5 @@ if st.button("Predict Energy Consumption"):
     input_data = np.array([[building_encoded, square_footage, occupants,
                             appliances, temperature, day_encoded]])
     prediction = model.predict(input_data)[0]
+
     st.success(f"⚡ Estimated Energy Consumption: {prediction:,.2f} units")
